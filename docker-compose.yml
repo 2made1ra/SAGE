@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # persist SQLite DB and uploaded files between restarts
+      - ./data:/app/data
+      # hot-reload: mount source without rebuilding image
+      - ./backend/app:/app/app
+    env_file:
+      - ./backend/.env
+    environment:
+      SOFFICE_BIN: /usr/bin/soffice
+      DATA_DIR: /app/data
+      DB_PATH: /app/data/bob.sqlite
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      # hot-reload: mount src, but keep node_modules from image
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/vite.config.ts:/app/vite.config.ts
+      - ./frontend/tsconfig.json:/app/tsconfig.json
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped

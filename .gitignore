@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.local
+data/
+node_modules/
+dist/
+.DS_Store
+*.sqlite
+*.sqlite-journal
+.vite/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+test_files/
